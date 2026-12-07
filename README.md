@@ -1,16 +1,33 @@
 # miouu-rate
 
-个人使用的汇率换算工具。
+轻量的个人汇率换算网页。
+
+![网站演示](./preview.png)
+
+## 功能
+
+- 支持常用货币互换与一键交换
+- 支持金额加减乘除算式
+- 支持常用汇率组合快捷选择
+- 支持浅色、深色主题切换
+- 汇率数据来自 Frankfurter API，仅供参考
+
+## 本地运行
+
+需要 Node.js 20 或更高版本。
 
 ```bash
 npm install
 npm run dev
+```
+
+构建静态产物：
+
+```bash
 npm run build
 ```
 
-推送普通提交不会触发发布。
-
-发布新版本时创建并推送 `v*` 标签，例如 `v1.0.0`，GitHub Actions 会编译前端并将 `dist` 打包为 Release 附件。
+产物位于 `dist/`。
 
 ## 部署到 VPS
 
@@ -20,14 +37,20 @@ npm run build
 sudo bash <(curl -Ls https://raw.githubusercontent.com/xctnds/miouu-rate/main/deploy.sh)
 ```
 
-脚本会：
+脚本会检查并安装 nginx，下载最新 GitHub Release 的 `miouu-rate-dist.tar.gz`，然后解压到 `/var/www/html`。
 
-- 通过 Bash 进程替换直接执行，不在 VPS 上保存部署脚本文件。
-- 检查并安装 nginx；已安装时跳过。
-- 下载最新 GitHub Release 中的 `miouu-rate-dist.tar.gz`。
-- 解压到 `/var/www/html`。
-- 如果目标目录已有文件，询问是否清空；输入 `y` 清空并部署，输入 `n` 或直接回车保留原文件并停止。
-- 启动或重启 nginx。
-- 正常完成或中途退出时删除临时压缩包，不留下下载文件。
+如果 `/var/www/html` 已有文件，脚本会询问：
 
-汇率数据来自 Frankfurter API，仅供参考。
+- 输入 `y`：清空旧文件并部署
+- 输入 `n` 或回车：保留旧文件并停止
+
+## 发布新版本
+
+在本地提交代码后创建版本标签：
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+推送 `v*` 标签会触发 GitHub Actions 构建并创建 Release，普通提交不会触发。
