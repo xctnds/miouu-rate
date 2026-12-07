@@ -34,7 +34,7 @@ npm run build
 在 Debian、Ubuntu、CentOS、Rocky Linux 或 Alpine VPS 上执行：
 
 ```bash
-sudo bash <(curl -Ls https://raw.githubusercontent.com/xctnds/miouu-rate/main/deploy.sh)
+bash <(curl -Ls https://raw.githubusercontent.com/xctnds/miouu-rate/main/deploy.sh)
 ```
 
 脚本会检查并安装 nginx，下载最新 GitHub Release 的 `miouu-rate-dist.tar.gz`，然后解压到 `/var/www/html`。
