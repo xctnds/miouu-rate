@@ -76,6 +76,7 @@ chmod -R 755 "$WEB_ROOT"
 if command -v systemctl >/dev/null 2>&1; then
   systemctl enable nginx
   systemctl restart nginx
+  nginx -t && systemctl reload nginx
 elif command -v rc-update >/dev/null 2>&1; then
   rc-update add nginx default
   rc-service nginx restart

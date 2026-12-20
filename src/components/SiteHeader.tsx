@@ -1,4 +1,5 @@
 import { memo } from "react";
+import brandLogo from "../assets/logo.png";
 import type { RateStatus } from "../hooks/useExchangeRate";
 import type { ThemeMode } from "../hooks/useTheme";
 
@@ -19,13 +20,14 @@ export const SiteHeader = memo(function SiteHeader({
   return (
     <header className="site-header">
       <div className="brand">
-        <span className="brand-icon" aria-hidden="true">
-          <img src="./favorite.svg" alt="" />
-        </span>
-        <div>
-          <div className="brand-name">miouu</div>
-          <div className="brand-caption">喵呜 · 汇率小助手</div>
-        </div>
+        <img
+          className="brand-logo"
+          src={brandLogo}
+          alt="miouu"
+          width={1280}
+          height={316}
+          decoding="async"
+        />
       </div>
 
       <div className="header-actions">
